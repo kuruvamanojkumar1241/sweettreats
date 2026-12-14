@@ -26,7 +26,4 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_BASE_URL
-        fromService:
-          type: web
-          name: sweettreats-backend
-          property: host
+        value: https://sweettreats-backend.onrender.com
