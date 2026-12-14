@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { FaBirthdayCake } from 'react-icons/fa'
-import { apiFetch, saveTokens } from '../api'
+import { apiFetch, parseJsonResponse, saveTokens } from '../api'
 import { getErrorMessage } from '../utils/errors'
 
 export default function Login({ onLoginSuccess }) {
@@ -22,8 +22,8 @@ export default function Login({ onLoginSuccess }) {
         method: 'POST',
         body: JSON.stringify({ username: u, password: p }),
       })
-      const data = await response.json().catch(() => ({}))
-      if (!response.ok) {
+      const { ok, data } = await parseJsonResponse(response)
+      if (!ok) {
         setError(getErrorMessage(data, 'Invalid username or password.'))
         return
       }

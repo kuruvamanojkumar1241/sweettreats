@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { FaBirthdayCake } from 'react-icons/fa'
-import { apiFetch } from '../../api'
+import { apiFetch, parseJsonResponse } from '../../api'
 import { getErrorMessage } from '../../utils/errors'
 
 export default function RegisterForm() {
@@ -41,8 +41,8 @@ export default function RegisterForm() {
           user_type: form.user_type,
         }),
       })
-      const data = await response.json().catch(() => ({}))
-      if (!response.ok) {
+      const { ok, data } = await parseJsonResponse(response)
+      if (!ok) {
         setError(getErrorMessage(data, 'Could not create account.'))
         return
       }

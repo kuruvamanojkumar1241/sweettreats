@@ -131,3 +131,30 @@ Open your browser at: **`http://localhost:3000`**
 cd backend
 python manage.py test
 ```
+
+---
+
+## 🌐 Deploying (Render + Vercel / Netlify)
+
+### Backend on Render (Web Service)
+- **Root Directory**: `OneDrive/Attachments/Desktop/sweettreats/backend` (or `backend` if deploying from the extracted `sweettreats.zip`)
+- **Build Command**:
+  ```bash
+  pip install -r requirements.txt && python manage.py migrate && python manage.py seed_products --with-orders
+  ```
+- **Start Command**:
+  ```bash
+  python manage.py migrate && python manage.py seed_products --with-orders && gunicorn sweettreats.wsgi:application
+  ```
+- **Environment Variables** (optional — `.onrender.com`, `*.vercel.app`, and `*.netlify.app` are allowed by default):
+  - `SECRET_KEY`: a strong random secret string
+  - `DEBUG`: `False`
+  - `ALLOWED_HOSTS`: comma-separated custom domains (if using a custom domain)
+  - `CORS_ALLOWED_ORIGINS`: comma-separated custom frontend URLs (if using a custom domain, e.g. `https://sweettreats.example.com`)
+
+### Frontend on Vercel / Netlify
+- **Root Directory**: `OneDrive/Attachments/Desktop/sweettreats/frontend` (or `frontend` if deploying from the extracted `sweettreats.zip`)
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+- **Environment Variable**:
+  - `VITE_API_BASE_URL`: your Render backend URL without a trailing slash (e.g. `https://sweettreats-api.onrender.com`) — redeploy after setting or changing this variable so Vite bakes it into the build.
