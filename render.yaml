@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: sweettreats-backend
+    runtime: python
+    plan: free
+    rootDir: OneDrive/Attachments/Desktop/sweettreats/backend
+    buildCommand: pip install -r requirements.txt && python manage.py migrate && python manage.py seed_products --with-orders
+    startCommand: python manage.py migrate && python manage.py seed_products --with-orders && gunicorn sweettreats.wsgi:application
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: localhost,127.0.0.1,.onrender.com
+
+  - type: web
+    name: sweettreats-frontend
+    runtime: static
+    rootDir: OneDrive/Attachments/Desktop/sweettreats/frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: sweettreats-backend
+          property: host

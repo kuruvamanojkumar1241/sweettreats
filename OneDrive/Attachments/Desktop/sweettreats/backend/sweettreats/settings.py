@@ -112,6 +112,7 @@ CORS_ALLOWED_ORIGINS = list(dict.fromkeys(_default_cors_origins + _env_cors_orig
 CORS_ALLOWED_ORIGIN_REGEXES = [
     r'^https://.*\.vercel\.app$',
     r'^https://.*\.netlify\.app$',
+    r'^https://.*\.onrender\.com$',
 ]
 
 CORS_ALLOW_ALL_ORIGINS = os.environ.get('CORS_ALLOW_ALL_ORIGINS', 'False').lower() in (
